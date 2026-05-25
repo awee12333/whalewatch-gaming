@@ -1,0 +1,125 @@
+{
+  "whales": [
+    {
+      "wallet_id": "0xWHALE_ALPHA_001",
+      "alias": "MegaGamer_Alpha",
+      "influence_score": 94.2,
+      "total_holdings_usd": 2850000,
+      "games_active": ["AxieVerse", "StarAtlas", "IlluviumX"],
+      "last_seen": "2026-05-25T08:30:00Z"
+    },
+    {
+      "wallet_id": "0xWHALE_BETA_002",
+      "alias": "DarkPool_Beta",
+      "influence_score": 87.5,
+      "total_holdings_usd": 1920000,
+      "games_active": ["AxieVerse", "GuildWarsDAO"],
+      "last_seen": "2026-05-25T08:15:00Z"
+    },
+    {
+      "wallet_id": "0xWHALE_GAMMA_003",
+      "alias": "SilentShark_Gamma",
+      "influence_score": 91.8,
+      "total_holdings_usd": 3100000,
+      "games_active": ["StarAtlas", "IlluviumX", "BigTimeRPG"],
+      "last_seen": "2026-05-25T07:45:00Z"
+    },
+    {
+      "wallet_id": "0xWHALE_DELTA_004",
+      "alias": "NFTKing_Delta",
+      "influence_score": 78.3,
+      "total_holdings_usd": 1450000,
+      "games_active": ["GuildWarsDAO", "BigTimeRPG"],
+      "last_seen": "2026-05-25T08:00:00Z"
+    }
+  ],
+  "transactions": [
+    {
+      "tx_id": "TX_001",
+      "wallet_id": "0xWHALE_ALPHA_001",
+      "type": "buy",
+      "asset": "AXS-LEGENDARY-SWORD",
+      "game": "AxieVerse",
+      "amount_usd": 125000,
+      "timestamp": "2026-05-25T08:25:00Z",
+      "market_impact_estimate": "high"
+    },
+    {
+      "tx_id": "TX_002",
+      "wallet_id": "0xWHALE_BETA_002",
+      "type": "sell",
+      "asset": "GUILD-GOVERNANCE-TOKEN",
+      "game": "GuildWarsDAO",
+      "amount_usd": 340000,
+      "timestamp": "2026-05-25T08:10:00Z",
+      "market_impact_estimate": "critical"
+    },
+    {
+      "tx_id": "TX_003",
+      "wallet_id": "0xWHALE_GAMMA_003",
+      "type": "buy",
+      "asset": "STAR-ATLAS-SHIP-TITAN",
+      "game": "StarAtlas",
+      "amount_usd": 890000,
+      "timestamp": "2026-05-25T07:40:00Z",
+      "market_impact_estimate": "critical"
+    },
+    {
+      "tx_id": "TX_004",
+      "wallet_id": "0xWHALE_ALPHA_001",
+      "type": "transfer",
+      "asset": "ILLUVIUM-LAND-PLOT",
+      "game": "IlluviumX",
+      "amount_usd": 210000,
+      "timestamp": "2026-05-25T07:55:00Z",
+      "market_impact_estimate": "medium"
+    },
+    {
+      "tx_id": "TX_005",
+      "wallet_id": "0xWHALE_DELTA_004",
+      "type": "buy",
+      "asset": "BIGTIME-RARE-ARMOR",
+      "game": "BigTimeRPG",
+      "amount_usd": 95000,
+      "timestamp": "2026-05-25T08:05:00Z",
+      "market_impact_estimate": "medium"
+    },
+    {
+      "tx_id": "TX_006",
+      "wallet_id": "0xWHALE_GAMMA_003",
+      "type": "sell",
+      "asset": "ILLUVIUM-CRYSTAL-PACK",
+      "game": "IlluviumX",
+      "amount_usd": 175000,
+      "timestamp": "2026-05-25T07:30:00Z",
+      "market_impact_estimate": "high"
+    },
+    {
+      "tx_id": "TX_007",
+      "wallet_id": "0xWHALE_BETA_002",
+      "type": "buy",
+      "asset": "AXS-MYTHIC-PET",
+      "game": "AxieVerse",
+      "amount_usd": 280000,
+      "timestamp": "2026-05-25T08:20:00Z",
+      "market_impact_estimate": "high"
+    },
+    {
+      "tx_id": "TX_008",
+      "wallet_id": "0xWHALE_DELTA_004",
+      "type": "transfer",
+      "asset": "GUILD-LAND-DEED",
+      "game": "GuildWarsDAO",
+      "amount_usd": 420000,
+      "timestamp": "2026-05-25T07:50:00Z",
+      "market_impact_estimate": "critical"
+    }
+  ],
+  "market_state": {
+    "AxieVerse": {"floor_price_usd": 45.20, "volume_24h": 1250000, "trend": "bullish"},
+    "StarAtlas": {"floor_price_usd": 12.80, "volume_24h": 890000, "trend": "volatile"},
+    "IlluviumX": {"floor_price_usd": 78.50, "volume_24h": 2100000, "trend": "bearish"},
+    "GuildWarsDAO": {"floor_price_usd": 5.60, "volume_24h": 560000, "trend": "bearish"},
+    "BigTimeRPG": {"floor_price_usd": 22.30, "volume_24h": 430000, "trend": "neutral"}
+  }
+}

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhaleWatch Gaming — GameFi Whale Intelligence</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a1628;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+        .header {
+            background: linear-gradient(135deg, #0f1f3d 0%, #1a2d5a 100%);
+            border-bottom: 1px solid #1e3a6e;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .header h1 {
+            font-size: 1.5rem;
+            color: #3b82f6;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .header .status {
+            background: #065f46;
+            color: #6ee7b7;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .container { max-width: 1400px; margin: 0 auto; padding: 2rem; }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .kpi-card {
+            background: #111d35;
+            border: 1px solid #1e3a6e;
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+        }
+        .kpi-card .value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #3b82f6;
+        }
+        .kpi-card .label {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-top: 0.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .section-title {
+            font-size: 1.1rem;
+            color: #3b82f6;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #1e3a6e;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
+        .panel {
+            background: #111d35;
+            border: 1px solid #1e3a6e;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        .alert-item {
+            background: #1a1030;
+            border-left: 3px solid #ef4444;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.75rem;
+            border-radius: 0 8px 8px 0;
+        }
+        .alert-item.medium {
+            border-left-color: #f59e0b;
+            background: #1a1a10;
+        }
+        .alert-item .alert-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #f8fafc;
+        }
+        .alert-item .alert-desc {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-top: 0.25rem;
+        }
+        .whale-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #1e3a6e;
+        }
+        .whale-row:last-child { border-bottom: none; }
+        .whale-name { font-weight: 600; color: #e2e8f0; }
+        .whale-score {
+            background: #1e3a6e;
+            color: #3b82f6;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .whale-score.critical { background: #3b1020; color: #ef4444; }
+        .pipeline-stage {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid #0f1628;
+        }
+        .pipeline-stage:last-child { border-bottom: none; }
+        .stage-num {
+            width: 28px;
+            height: 28px;
+            background: #3b82f6;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .stage-info .stage-name { font-weight: 600; font-size: 0.85rem; }
+        .stage-info .stage-model { font-size: 0.75rem; color: #64748b; }
+        .forecast-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid #1e3a6e;
+        }
+        .forecast-row:last-child { border-bottom: none; }
+        .trend-badge {
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .trend-badge.bullish { background: #064e3b; color: #6ee7b7; }
+        .trend-badge.bearish { background: #3b1020; color: #fca5a5; }
+        .trend-badge.volatile { background: #3b2f10; color: #fcd34d; }
+        .trend-badge.neutral { background: #1e293b; color: #94a3b8; }
+        .token-bar {
+            margin-top: 1.5rem;
+            background: #0f1628;
+            border: 1px solid #1e3a6e;
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+        .token-bar h3 { color: #3b82f6; font-size: 0.9rem; margin-bottom: 0.75rem; }
+        .token-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.3rem 0;
+            font-size: 0.8rem;
+        }
+        .token-row .model { color: #94a3b8; }
+        .token-row .count { color: #e2e8f0; font-weight: 600; }
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: #475569;
+            font-size: 0.8rem;
+        }
+        .parallel-badge {
+            background: #1e3a6e;
+            color: #60a5fa;
+            font-size: 0.65rem;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            margin-left: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🐋 WhaleWatch Gaming</h1>
+        <span class="status">● LIVE — 5 Agents Active</span>
+    </div>
+
+    <div class="container">
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="value">4</div>
+                <div class="label">Whales Tracked</div>
+            </div>
+            <div class="kpi-card">
+                <div class="value">8</div>
+                <div class="label">Transactions Crawled</div>
+            </div>
+            <div class="kpi-card">
+                <div class="value">5</div>
+                <div class="label">Games Monitored</div>
+            </div>
+            <div class="kpi-card">
+                <div class="value">$9.8M</div>
+                <div class="label">Whale Holdings</div>
+            </div>
+            <div class="kpi-card">
+                <div class="value">9,800</div>
+                <div class="label">Tokens Used</div>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="panel">
+                <h2 class="section-title">🚨 Active Alerts</h2>
+                <div class="alert-item">
+                    <div class="alert-title">Critical Whale Sell Pressure: GuildWarsDAO</div>
+                    <div class="alert-desc">Whale distribution pattern detected. Risk score 82/100. Immediate action recommended.</div>
+                </div>
+                <div class="alert-item">
+                    <div class="alert-title">Price Crash Alert: GUILD-GOVERNANCE-TOKEN</div>
+                    <div class="alert-desc">Predicted -8.5% move within 4h (88% confidence). Exit positions recommended.</div>
+                </div>
+                <div class="alert-item">
+                    <div class="alert-title">Price Surge Alert: STAR-ATLAS-SHIP-TITAN</div>
+                    <div class="alert-desc">Predicted +8.5% move within 4h (88% confidence). Consider entry.</div>
+                </div>
+                <div class="alert-item medium">
+                    <div class="alert-title">Whale Accumulation Signal: AxieVerse</div>
+                    <div class="alert-desc">Bullish whale activity detected. Risk score 35/100. Opportunity window open.</div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2 class="section-title">🐋 Top Whales</h2>
+                <div class="whale-row">
+                    <div>
+                        <div class="whale-name">SilentShark_Gamma</div>
+                        <div style="font-size:0.75rem;color:#64748b">StarAtlas, IlluviumX, BigTimeRPG</div>
+                    </div>
+                    <span class="whale-score critical">91.8</span>
+                </div>
+                <div class="whale-row">
+                    <div>
+                        <div class="whale-name">MegaGamer_Alpha</div>
+                        <div style="font-size:0.75rem;color:#64748b">AxieVerse, StarAtlas, IlluviumX</div>
+                    </div>
+                    <span class="whale-score critical">94.2</span>
+                </div>
+                <div class="whale-row">
+                    <div>
+                        <div class="whale-name">DarkPool_Beta</div>
+                        <div style="font-size:0.75rem;color:#64748b">AxieVerse, GuildWarsDAO</div>
+                    </div>
+                    <span class="whale-score">87.5</span>
+                </div>
+                <div class="whale-row">
+                    <div>
+                        <div class="whale-name">NFTKing_Delta</div>
+                        <div style="font-size:0.75rem;color:#64748b">GuildWarsDAO, BigTimeRPG</div>
+                    </div>
+                    <span class="whale-score">78.3</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="panel">
+                <h2 class="section-title">🔮 Market Forecasts</h2>
+                <div class="forecast-row">
+                    <span>AxieVerse</span>
+                    <span class="trend-badge bullish">↑ Bullish — Whale Accumulation</span>
+                </div>
+                <div class="forecast-row">
+                    <span>StarAtlas</span>
+                    <span class="trend-badge bullish">↑ Bullish — Strong Buy</span>
+                </div>
+                <div class="forecast-row">
+                    <span>IlluviumX</span>
+                    <span class="trend-badge bearish">↓ Bearish — Mixed Signals</span>
+                </div>
+                <div class="forecast-row">
+                    <span>GuildWarsDAO</span>
+                    <span class="trend-badge bearish">↓ Bearish — Sell Pressure</span>
+                </div>
+                <div class="forecast-row">
+                    <span>BigTimeRPG</span>
+                    <span class="trend-badge bullish">↑ Bullish — Accumulation</span>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2 class="section-title">⚙️ Agent Pipeline</h2>
+                <div class="pipeline-stage">
+                    <div class="stage-num">1</div>
+                    <div class="stage-info">
+                        <div class="stage-name">Transaction Crawler</div>
+                        <div class="stage-model">deterministic • 8 txs ingested</div>
+                    </div>
+                </div>
+                <div class="pipeline-stage">
+                    <div class="stage-num">2</div>
+                    <div class="stage-info">
+                        <div class="stage-name">Whale Identifier <span class="parallel-badge">PARALLEL</span></div>
+                        <div class="stage-model">mimo-v2.5 • 1,730 tokens</div>
+                    </div>
+                </div>
+                <div class="pipeline-stage">
+                    <div class="stage-num">3</div>
+                    <div class="stage-info">
+                        <div class="stage-name">Impact Predictor <span class="parallel-badge">PARALLEL</span></div>
+                        <div class="stage-model">mimo-v2.5 • 2,520 tokens</div>
+                    </div>
+                </div>
+                <div class="pipeline-stage">
+                    <div class="stage-num">4</div>
+                    <div class="stage-info">
+                        <div class="stage-name">Market Forecaster</div>
+                        <div class="stage-model">mimo-v2.5pro • 4,300 tokens</div>
+                    </div>
+                </div>
+                <div class="pipeline-stage">
+                    <div class="stage-num">5</div>
+                    <div class="stage-info">
+                        <div class="stage-name">Alert Reporter</div>
+                        <div class="stage-model">mimo-v2.5 • 1,250 tokens</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="token-bar">
+            <h3>🔑 Token Usage Summary</h3>
+            <div class="token-row"><span class="model">Transaction Crawler</span><span class="count">deterministic (0 tokens)</span></div>
+            <div class="token-row"><span class="model">Whale Identifier (mimo-v2.5)</span><span class="count">1,730 tokens</span></div>
+            <div class="token-row"><span class="model">Impact Predictor (mimo-v2.5)</span><span class="count">2,520 tokens</span></div>
+            <div class="token-row"><span class="model">Market Forecaster (mimo-v2.5pro)</span><span class="count">4,300 tokens</span></div>
+            <div class="token-row"><span class="model">Alert Reporter (mimo-v2.5)</span><span class="count">1,250 tokens</span></div>
+            <div class="token-row" style="border-top:1px solid #1e3a6e;padding-top:0.5rem;margin-top:0.5rem"><span class="model"><strong>Total</strong></span><span class="count"><strong>9,800 tokens</strong></span></div>
+        </div>
+    </div>
+
+    <div class="footer">
+        WhaleWatch Gaming v1.0.0 — Multi-Agent GameFi Intelligence powered by MiMo API<br>
+        5 Agents • asyncio.gather() parallel execution • Deterministic demo mode
+    </div>
+</body>
+</html>
